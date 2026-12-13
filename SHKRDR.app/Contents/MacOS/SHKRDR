@@ -1,0 +1,13 @@
+#!/bin/bash
+# SHKRDR launcher: starts the local server and opens SHKRDR in its own window.
+# Keep SHKRDR.app in the same folder as shkrdr.py.
+APPDIR="$(cd "$(dirname "$0")/../../.." && pwd)"
+for PY in /opt/homebrew/bin/python3.13 /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
+  [ -x "$PY" ] && break
+done
+cd "$APPDIR" || exit 1
+if [ ! -f shkrdr.py ]; then
+  osascript -e 'display alert "SHKRDR" message "Keep SHKRDR.app in the same folder as shkrdr.py."'
+  exit 1
+fi
+exec "$PY" shkrdr.py serve --app --port 8766 >> "$APPDIR/app.log" 2>&1

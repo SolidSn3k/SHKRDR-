@@ -1,0 +1,4 @@
+# One company or ticker per line. SHKRDR refreshes these every night.
+Lockheed Martin
+Tesla
+Space Exploration Technologies

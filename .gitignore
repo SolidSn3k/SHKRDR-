@@ -1,0 +1,19 @@
+# Data the scripts download or build
+*.db
+*.db-journal
+*.csv
+kev.json
+spdr_output/
+reports/
+app.log
+_to_delete/
+
+# Kept private
+spdr_map.html
+
+# Python and macOS
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
